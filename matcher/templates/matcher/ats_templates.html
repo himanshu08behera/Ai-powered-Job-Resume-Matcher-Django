@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% block title %}ATS Templates - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Improve your <span class="grad-text">ATS score</span></h1><p>Simple formats that applicant tracking systems can read.</p></div>
+
+<div class="grid g3">
+  <div class="card"><span class="chip miss">Below 50</span><h3>Low</h3><p class="muted">The format or keywords need work. Use a simple single-column layout and add the skills from the job description.</p></div>
+  <div class="card"><span class="chip" style="border-color:var(--warn)">50 to 74</span><h3>Good</h3><p class="muted">A solid base. Add missing keywords, quantify results and make section headings standard.</p></div>
+  <div class="card"><span class="chip ok">75 and above</span><h3>Excellent</h3><p class="muted">Your resume reads well for an ATS. Keep it tailored to each job you apply for.</p></div>
+</div>
+
+<div class="grid g2">
+  <div class="card"><h3><i class="fas fa-check-circle" style="color:var(--ok)"></i> Do</h3>
+    <ul class="clean">
+      <li>Use a single column and standard headings: Summary, Skills, Experience, Projects, Education.</li>
+      <li>Copy exact skill words from the job description (for example "REST API", not only "web services").</li>
+      <li>Start bullets with action verbs and add numbers or results.</li>
+      <li>Save as PDF (text-based) or DOCX, with a simple file name like Your_Name_Resume.</li>
+    </ul></div>
+  <div class="card"><h3><i class="fas fa-times-circle" style="color:var(--err)"></i> Avoid</h3>
+    <ul class="clean">
+      <li>Tables, text boxes, columns, icons and images for important text.</li>
+      <li>Putting contact details in the page header or footer.</li>
+      <li>Skill bars or star ratings. Write the skill names instead.</li>
+      <li>Scanned or image-only PDFs. The text cannot be read.</li>
+    </ul></div>
+</div>
+
+<div class="card"><h3><i class="fas fa-download"></i> Download a template</h3>
+  <p class="muted">Plain-text starters you can paste into Word or Google Docs.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" href="{% url 'ats_download' 'fresher' %}"><i class="fas fa-user-graduate"></i> Fresher template</a>
+    <a class="btn ghost" href="{% url 'ats_download' 'experienced' %}"><i class="fas fa-user-tie"></i> Experienced template</a>
+    <a class="btn ghost" href="{% url 'builder' %}?sample=fresher"><i class="fas fa-magic"></i> Open in Resume Builder</a>
+  </div></div>
+{% endblock %}

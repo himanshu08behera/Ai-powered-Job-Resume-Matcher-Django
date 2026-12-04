@@ -1,0 +1,3 @@
+<div class="stars" role="radiogroup" aria-label="{{ label }}">
+  {% for n in "54321" %}<input type="radio" name="{{ name }}" id="{{ name }}{{ n }}" value="{{ n }}" {% if n == "5" %}checked{% endif %}><label for="{{ name }}{{ n }}" title="{{ n }} star{{ n|pluralize }}">&#9733;</label>{% endfor %}
+</div>

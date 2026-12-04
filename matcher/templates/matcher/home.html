@@ -1,0 +1,73 @@
+{% extends 'base_public.html' %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><i class="fas fa-bolt"></i> AI-powered resume analyzer</span>
+    <h1>Get your resume past the ATS and <span class="grad-text">into the interview.</span></h1>
+    <p class="lead">Upload your resume, pick a target role, and get an ATS score, missing skills and clear fixes in seconds. Then build a clean resume and find matching jobs.</p>
+    <div class="cta-row">
+      {% if user.is_authenticated %}
+        <a class="btn large" href="{% url 'analyzer' %}"><i class="fas fa-search"></i> Analyze my resume</a>
+        <a class="btn ghost large" href="{% url 'builder' %}">Open Resume Builder</a>
+      {% else %}
+        <a class="btn large" href="{% url 'signup' %}"><i class="fas fa-rocket"></i> Get started</a>
+        <a class="btn ghost large" href="#how">See how it works</a>
+      {% endif %}
+    </div>
+    <div class="trust">
+      <span><i class="fas fa-check-circle"></i> Standard + AI analysis</span>
+      <span><i class="fas fa-check-circle"></i> PDF &amp; DOCX downloads</span>
+      <span><i class="fas fa-check-circle"></i> {{ roles_count }} job roles</span>
+    </div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="row2">
+      <div><div class="ring score-high" style="--pct:82"><span>82</span></div><div class="ringlabel">ATS score</div></div>
+      <div>
+        <b>Backend Developer</b><div class="muted" style="font-size:.82rem;margin-bottom:.6rem">Sample result</div>
+        <span class="chip ok">Python</span><span class="chip ok">Django</span><span class="chip ok">SQL</span><span class="chip miss">Docker</span><span class="chip miss">REST APIs</span>
+      </div>
+    </div>
+    <div style="margin-top:1.1rem">
+      <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Keyword match</span><span>75%</span></div><div class="bar"><i style="width:75%"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Formatting</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Experience</span><span>60%</span></div><div class="bar" style="margin-bottom:0"><i style="width:60%"></i></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap"><div class="statbar">
+  <div class="card"><div class="stat"><b>{{ roles_count }}</b><span>Job roles covered</span></div></div>
+  <div class="card"><div class="stat"><b>2</b><span>Analyzers: Standard + AI</span></div></div>
+  <div class="card"><div class="stat"><b>4</b><span>Resume templates</span></div></div>
+  <div class="card"><div class="stat"><b>7</b><span>Job portals linked</span></div></div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="sec-title reveal"><h2>Everything you need to <span class="grad-text">land the job</span></h2><p>One place to check, improve, build and apply.</p></div>
+  <div class="grid g3">
+    <div class="card hover reveal"><div class="icon-bubble"><i class="fas fa-robot"></i></div><h3>AI resume review</h3><p class="muted">Google Gemini reads your resume like a recruiter: strengths, weak spots, missing skills, courses and a resume score.</p></div>
+    <div class="card hover reveal"><div class="icon-bubble"><i class="fas fa-bullseye"></i></div><h3>Role matching</h3><p class="muted">Compare your resume to the skills a role needs, or paste a real job description to see exactly what is missing.</p></div>
+    <div class="card hover reveal"><div class="icon-bubble"><i class="fas fa-tachometer-alt"></i></div><h3>ATS score</h3><p class="muted">See how an applicant tracking system may score your keywords, sections and formatting, with a fix list.</p></div>
+    <div class="card hover reveal"><div class="icon-bubble"><i class="fas fa-magic"></i></div><h3>Resume Builder</h3><p class="muted">Fill a simple form, watch a live preview, pick from 4 templates and download a clean PDF or Word file.</p></div>
+    <div class="card hover reveal"><div class="icon-bubble"><i class="fas fa-briefcase"></i></div><h3>Smart job search</h3><p class="muted">One search opens matching jobs on LinkedIn, Naukri, Foundit, Indeed and more, with market insights and companies.</p></div>
+    <div class="card hover reveal"><div class="icon-bubble"><i class="fas fa-chart-line"></i></div><h3>Progress tracking</h3><p class="muted">Every analysis is saved to your dashboard so you can watch your score improve and download a PDF report.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+  <div class="sec-title reveal"><h2>How it works</h2><p>From upload to a better resume in three steps.</p></div>
+  <div class="grid g3">
+    <div class="card step reveal"><div class="n">01</div><h3>Upload</h3><p class="muted">Add your resume as a PDF or DOCX file.</p></div>
+    <div class="card step reveal"><div class="n">02</div><h3>Choose a role</h3><p class="muted">Pick the job you want, or paste a job description.</p></div>
+    <div class="card step reveal"><div class="n">03</div><h3>Improve</h3><p class="muted">Get your scores, missing skills and a clear list of fixes. Rebuild it in the builder.</p></div>
+  </div>
+  <div class="ctaband reveal">
+    <h2>Ready to improve your resume?</h2>
+    <p class="muted" style="margin-bottom:1.4rem">Create an account and run your first analysis in under a minute.</p>
+    {% if user.is_authenticated %}<a class="btn large" href="{% url 'analyzer' %}">Analyze my resume</a>
+    {% else %}<a class="btn large" href="{% url 'signup' %}">Create your account</a>{% endif %}
+  </div>
+</div></section>
+{% endblock %}

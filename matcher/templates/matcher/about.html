@@ -1,0 +1,20 @@
+{% extends 'base_public.html' %}{% block title %}About - Smart Resume AI{% endblock %}
+{% block content %}
+<section class="wrap" style="padding:3rem 20px 4rem;max-width:880px">
+  <h1>About <span class="grad-text">Smart Resume AI</span></h1>
+  <p class="muted">AI-Powered Job Resume Matcher: check your resume, close the skill gap, build a better one and find jobs.</p>
+  <div class="card"><h3>What it does</h3>
+    <ul class="clean">
+      <li><b>Standard Analyzer</b> checks your resume against the skills of a job role and gives an ATS score, section scores and suggestions.</li>
+      <li><b>AI Analyzer</b> sends your resume text to Google Gemini for a detailed review, strengths, improvements, courses and a job match.</li>
+      <li><b>Resume Builder</b> creates ATS-friendly resumes in 4 templates with a live preview, as PDF or DOCX.</li>
+      <li><b>Job Search</b> opens matching searches on 7 job portals and shows market insights.</li>
+      <li><b>Dashboard</b> keeps your past analyses so you can see your score improve, with a downloadable PDF report.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Your data</h3>
+    <p class="muted" style="margin:0">The uploaded file itself is not kept. The analysis result (scores, skills, suggestions and details found in the resume) is saved to your account so it can appear on your dashboard. AI analysis sends the resume text to Google Gemini.</p>
+  </div>
+  <div class="card"><h3>Built with</h3><p class="muted" style="margin:0">Python, Django, SQLite, Google Gemini API, pypdf, python-docx, ReportLab, Chart.js.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+Django>=5.2,<7
+python-dotenv
+google-genai
+pypdf
+python-docx
+markdown
+reportlab
+openpyxl

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}{% load matcher_extras %}{% block title %}Analysis result{% endblock %}
+{% block content %}
+<div class="page-header"><h1><span class="grad-text">{{ a.get_analysis_type_display }}</span> Analysis</h1>
+  <p>{{ a.target_role }} &middot; {{ a.filename }} &middot; {{ a.created_at|date:"d M Y, H:i" }}</p></div>
+
+<div class="grid g3">
+  <div class="card"><div class="ring {{ a.ats_score|score_class }}" style="--pct:{{ a.ats_score }}"><span>{{ a.ats_score }}</span></div><div class="ringlabel">ATS Score</div></div>
+  {% if a.analysis_type == 'ai' %}
+    <div class="card"><div class="ring {{ a.resume_score|score_class }}" style="--pct:{{ a.resume_score }}"><span>{{ a.resume_score }}</span></div><div class="ringlabel">Resume Score</div></div>
+    <div class="card" style="display:grid;place-items:center;text-align:center"><div><i class="fas fa-robot" style="font-size:2rem;color:var(--accent)"></i><p>Model: {{ r.model_used }}</p></div></div>
+  {% else %}
+    <div class="card"><div class="ring {{ a.keyword_score|score_class }}" style="--pct:{{ a.keyword_score }}"><span>{{ a.keyword_score }}</span></div><div class="ringlabel">Keyword Match</div></div>
+    <div class="card"><div class="ring {{ r.format_score|score_class }}" style="--pct:{{ r.format_score|default:0 }}"><span>{{ r.format_score|default:0 }}</span></div><div class="ringlabel">Format Score</div></div>
+  {% endif %}
+</div>
+
+{% if a.analysis_type == 'standard' %}
+  <div class="grid g2">
+    <div class="card"><h3>Skills Match</h3>
+      <p><b>Found</b></p>{% for s in a.skills_found %}<span class="chip ok">{{ s }}</span>{% empty %}<span style="color:var(--text-2)">None found</span>{% endfor %}
+      <p><b>Missing</b></p>{% for s in a.skills_missing %}<span class="chip miss">{{ s }}</span>{% empty %}<span style="color:var(--text-2)">Nothing missing</span>{% endfor %}
+    </div>
+    <div class="card"><h3>Section Scores</h3>
+      {% for name, val in r.section_scores.items %}
+        <div style="display:flex;justify-content:space-between"><span>{{ name|title }}</span><span>{{ val }}%</span></div>
+        <div class="bar"><i style="width:{{ val }}%"></i></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card"><h3>Suggestions</h3><ul class="clean">{% for s in a.suggestions %}<li>{{ s }}</li>{% endfor %}</ul></div>
+  {% if a.candidate_name or a.email or a.phone %}
+  <div class="card"><h3>Details found in resume</h3>
+    <p>{% if a.candidate_name %}<b>Name:</b> {{ a.candidate_name }}<br>{% endif %}
+       {% if a.email %}<b>Email:</b> {{ a.email }}<br>{% endif %}
+       {% if a.phone %}<b>Phone:</b> {{ a.phone }}{% endif %}</p>
+  </div>{% endif %}
+{% else %}
+  <div class="grid g2">
+    <div class="card"><h3><i class="fas fa-check-circle" style="color:var(--ok)"></i> Key Strengths</h3><ul class="clean">{% for s in r.strengths %}<li>{{ s }}</li>{% endfor %}</ul></div>
+    <div class="card"><h3><i class="fas fa-exclamation-circle" style="color:var(--warn)"></i> Areas for Improvement</h3><ul class="clean">{% for s in r.weaknesses %}<li>{{ s }}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="card md"><h3>Full AI Report</h3>{{ r.full_response|render_md }}</div>
+{% endif %}
+
+{% if courses %}
+<div class="card"><h3>Recommended courses for {{ a.target_role }}</h3>
+  <ul class="clean">{% for c in courses %}<li><a href="{{ c.1 }}" target="_blank" rel="noopener noreferrer">{{ c.0 }}</a></li>{% endfor %}</ul></div>
+{% endif %}
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn" href="{% url 'analysis_report' a.pk %}"><i class="fas fa-file-pdf"></i> Download PDF report</a>
+<a class="btn ghost" href="{% url 'analyzer' %}">Analyze another resume</a>
+<a class="btn ghost" href="{% url 'job_search' %}?title={{ a.target_role|urlencode }}">Find {{ a.target_role }} jobs</a>
+<form method="post" action="{% url 'history_delete' a.pk %}" style="display:inline" onsubmit="return confirm('Delete this analysis?')">{% csrf_token %}
+  <button class="btn danger" type="submit">Delete</button></form></div>
+{% endblock %}

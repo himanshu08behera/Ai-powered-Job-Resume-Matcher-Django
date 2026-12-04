@@ -1,0 +1,39 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="description" content="Smart Resume AI - analyze your resume with AI, match it to job roles, build ATS-friendly resumes and search jobs.">
+  <title>{% block title %}Smart Resume AI - AI-Powered Job Resume Matcher{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'matcher/vendor/fontawesome/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'matcher/css/style.css' %}">
+</head>
+<body>
+<div class="toasts" aria-live="polite">{% for m in messages %}<div class="msg {{ m.tags }}"><span>{{ m }}</span><button class="x" type="button" aria-label="Close">&times;</button></div>{% endfor %}</div>
+<header class="pubnav"><div class="in">
+  <a class="brand" href="{% url 'home' %}" style="padding:0"><img src="{% static 'matcher/img/logo.jpg' %}" alt=""><span><b>Smart Resume AI</b></span></a>
+  <nav class="links" aria-label="Site">
+    <a class="l" href="{% url 'home' %}#features">Features</a>
+    <a class="l" href="{% url 'home' %}#how">How it works</a>
+    <a class="l" href="{% url 'about' %}">About</a>
+    {% if user.is_authenticated %}
+      <a class="btn small" href="{% url 'dashboard' %}">Open app <i class="fas fa-arrow-right"></i></a>
+      <form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}<button class="btn ghost small" type="submit"><i class="fas fa-sign-out-alt"></i> Log out</button></form>
+    {% else %}
+      <a class="btn ghost small" href="{% url 'login' %}">Log in</a>
+      <a class="btn small" href="{% url 'signup' %}">Get started</a>
+    {% endif %}
+  </nav>
+</div></header>
+{% block content %}{% endblock %}
+<footer class="footer"><div class="wrap in">
+  <span>&copy; {% now "Y" %} Smart Resume AI &middot; AI-Powered Job Resume Matcher</span>
+  <span>Built with Django &middot; SQLite &middot; Google Gemini</span>
+</div></footer>
+<script src="{% static 'matcher/js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

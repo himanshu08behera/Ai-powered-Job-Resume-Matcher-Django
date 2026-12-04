@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block title %}Feedback - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Feedback &amp; <span class="grad-text">Suggestions</span></h1><p>Help us improve by sharing your thoughts.</p></div>
+<div class="grid g2">
+  <div class="card"><h3>Submit feedback</h3>
+    <form method="post">{% csrf_token %}
+      <label>Overall rating</label>{% include 'matcher/_stars.html' with name='rating' label='Overall rating' %}
+      <label>Ease of use</label>{% include 'matcher/_stars.html' with name='usability_score' label='Ease of use' %}
+      <label>Feature satisfaction</label>{% include 'matcher/_stars.html' with name='feature_satisfaction' label='Feature satisfaction' %}
+      <label for="mf">Missing features</label><textarea id="mf" name="missing_features"></textarea>
+      <label for="is">Suggestions for improvement</label><textarea id="is" name="improvement_suggestions"></textarea>
+      <label for="ue">Your experience</label><textarea id="ue" name="user_experience"></textarea>
+      <p style="margin-top:1.2rem"><button class="btn block" type="submit">Submit feedback</button></p>
+    </form></div>
+  <div class="card"><h3>Feedback stats</h3>
+    {% if stats.n %}
+      <div class="grid g2" style="gap:.8rem">
+        <div class="stat"><b>{{ stats.n }}</b><span>Responses</span></div>
+        <div class="stat"><b>{{ stats.r|floatformat:1 }}</b><span>Avg rating / 5</span></div>
+        <div class="stat"><b>{{ stats.u|floatformat:1 }}</b><span>Ease of use</span></div>
+        <div class="stat"><b>{{ stats.f|floatformat:1 }}</b><span>Features</span></div>
+      </div>
+      {% if latest %}<h4 style="margin-top:1.2rem">Recent comments</h4><ul class="clean">{% for f in latest %}<li>{{ f.user_experience }}</li>{% endfor %}</ul>{% endif %}
+    {% else %}<p class="muted">No feedback yet. Be the first!</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

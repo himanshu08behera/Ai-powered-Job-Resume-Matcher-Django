@@ -1,0 +1,33 @@
+{% extends 'base.html' %}{% block title %}Resume Analyzer - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Resume <span class="grad-text">Analyzer</span></h1><p>Upload your resume, choose a target role and get instant feedback.</p></div>
+
+{% if form.errors %}<div class="inline-msg">{% for f, errs in form.errors.items %}<b>{{ f|title }}:</b> {{ errs|join:", " }}<br>{% endfor %}</div>{% endif %}
+
+<div class="tabs" data-group="an">
+  <div class="tab {% if active_tab != 'ai' %}on{% endif %}" data-pane="standard"><i class="fas fa-list-check"></i> Standard Analyzer</div>
+  <div class="tab {% if active_tab == 'ai' %}on{% endif %}" data-pane="ai"><i class="fas fa-robot"></i> AI Analyzer</div>
+</div>
+
+{% include 'matcher/_analyze_form.html' with mode='standard' button='Analyze my resume' on=active_tab loading='Analyzing your resume...' %}
+{% include 'matcher/_analyze_form.html' with mode='ai' button='Analyze with AI' on=active_tab loading='Gemini is reviewing your resume. This can take 10-20 seconds...' %}
+
+{{ job_roles_json|json_script:"roles-data" }}
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ROLES = JSON.parse(document.getElementById('roles-data').textContent);
+document.querySelectorAll('.pane').forEach(pane => {
+  const cat = pane.querySelector('[name=category]'), role = pane.querySelector('[name=role]'),
+        info = pane.querySelector('.roleinfo'), want = role.dataset.selected;
+  function showInfo() { info.textContent = (ROLES[cat.value] || {})[role.value] || ''; }
+  function fillRoles(keep) {
+    role.innerHTML = '';
+    Object.keys(ROLES[cat.value] || {}).forEach(r => { const o = new Option(r, r); if (keep && r === keep) o.selected = true; role.add(o); });
+    showInfo();
+  }
+  cat.onchange = () => fillRoles(); role.onchange = showInfo; fillRoles(want);
+});
+</script>
+{% endblock %}

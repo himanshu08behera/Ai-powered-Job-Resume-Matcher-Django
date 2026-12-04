@@ -1,0 +1,32 @@
+{% extends 'base_public.html' %}{% block title %}Log in - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-grid">
+  <div class="card" style="margin:0">
+    <h2>Welcome back</h2>
+    <p class="muted" style="margin-top:0">Log in to continue with your resume analysis.</p>
+    {% if user.is_authenticated %}
+    <div class="msg" style="margin-bottom:1rem;flex-wrap:wrap">
+      <span>You are signed in as <b>{{ user.get_username }}</b>. Log in below to switch account, or</span>
+      <a class="btn small" href="{% url 'dashboard' %}">Go to dashboard</a>
+    </div>
+    {% endif %}
+    <form method="post">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="inline-msg">Wrong username or password. Please try again.</div>{% endif %}
+      <label for="id_username">Username</label>{{ form.username }}
+      <label for="id_password">Password</label>{{ form.password }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <p style="margin-top:1.2rem"><button class="btn block" type="submit">Log in</button></p>
+    </form>
+    <p style="text-align:center;margin-bottom:0" class="muted">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+  </div>
+  <div class="auth-panel">
+    <h2>Your <span class="grad-text">AI career assistant</span></h2>
+    <ul style="padding:0;margin:.6rem 0 0">
+      <li><i class="fas fa-check-circle"></i> ATS score and skill gap analysis</li>
+      <li><i class="fas fa-check-circle"></i> AI review powered by Google Gemini</li>
+      <li><i class="fas fa-check-circle"></i> Resume Builder with PDF and DOCX</li>
+      <li><i class="fas fa-check-circle"></i> Job search across 7 portals</li>
+    </ul>
+  </div>
+</div></div>
+{% endblock %}

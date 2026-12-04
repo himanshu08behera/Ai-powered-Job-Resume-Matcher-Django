@@ -1,0 +1,53 @@
+{% extends 'base.html' %}{% load static %}{% load matcher_extras %}{% block title %}Dashboard - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Hi, <span class="grad-text">{{ user.first_name|default:user.username }}</span></h1><p>Here is your resume progress and quick actions.</p></div>
+
+<div class="grid g4" style="margin-bottom:1.3rem">
+  <a class="card hover qa" style="margin:0" href="{% url 'analyzer' %}"><div class="icon-bubble"><i class="fas fa-search"></i></div><div><b>Analyze resume</b><span>Get your ATS score</span></div></a>
+  <a class="card hover qa" style="margin:0" href="{% url 'builder' %}"><div class="icon-bubble"><i class="fas fa-magic"></i></div><div><b>Build resume</b><span>{{ saved_count }} saved</span></div></a>
+  <a class="card hover qa" style="margin:0" href="{% url 'job_search' %}"><div class="icon-bubble"><i class="fas fa-briefcase"></i></div><div><b>Find jobs</b><span>7 portals</span></div></a>
+  <a class="card hover qa" style="margin:0" href="{% url 'ats_templates' %}"><div class="icon-bubble"><i class="fas fa-file-alt"></i></div><div><b>ATS templates</b><span>Download free</span></div></a>
+</div>
+
+<div class="grid g3">
+  <div class="card stat"><b>{{ total }}</b><span>Total analyses</span></div>
+  <div class="card stat"><b>{{ avg_ats }}</b><span>Average ATS score</span></div>
+  <div class="card stat"><b>{{ ai_avg }}</b><span>Average AI resume score</span></div>
+</div>
+{% if total %}
+<div class="grid g2">
+  <div class="card"><h3>ATS score trend</h3><div style="position:relative;height:260px"><canvas id="trend"></canvas></div></div>
+  <div class="card"><h3>Score distribution</h3><div style="position:relative;height:260px"><canvas id="dist"></canvas></div></div>
+</div>
+<div class="card"><h3>Recent analyses</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Date</th><th>Type</th><th>Role</th><th>File</th><th>ATS</th><th></th></tr>
+    {% for a in recent %}
+    <tr><td>{{ a.created_at|date:"d M Y" }}</td><td>{{ a.get_analysis_type_display }}</td><td>{{ a.target_role }}</td>
+        <td>{{ a.filename }}</td><td><b class="{{ a.ats_score|score_class }}">{{ a.ats_score }}</b></td>
+        <td style="white-space:nowrap"><a href="{% url 'analysis_detail' a.pk %}">View</a> &middot; <a href="{% url 'analysis_report' a.pk %}">PDF</a></td></tr>
+    {% endfor %}
+  </table></div></div>
+{% else %}
+<div class="card" style="text-align:center;padding:2.5rem"><div class="icon-bubble" style="margin:0 auto 1rem"><i class="fas fa-cloud-upload-alt"></i></div>
+  <h3>No analyses yet</h3><p class="muted">Upload a resume to see your scores and progress here.</p><a class="btn" href="{% url 'analyzer' %}">Analyze a resume</a></div>
+{% endif %}
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}
+{% if total %}
+<script src="{% static 'matcher/vendor/chartjs/chart.umd.js' %}"></script>
+<script>
+if (window.Chart) {
+const raw = JSON.parse(document.getElementById('chart-data').textContent);
+const d = typeof raw === 'string' ? JSON.parse(raw) : raw;
+Chart.defaults.color = '#9aa6bf'; Chart.defaults.borderColor = '#243049'; Chart.defaults.maintainAspectRatio = false;
+new Chart(document.getElementById('trend'), {type:'line',
+  data:{labels:d.trend.map(x=>x.label),datasets:[{label:'ATS score',data:d.trend.map(x=>x.ats),borderColor:'#22c7ee',backgroundColor:'rgba(34,199,238,.15)',fill:true,tension:.35}]},
+  options:{scales:{y:{min:0,max:100}},plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('dist'), {type:'doughnut',
+  data:{labels:Object.keys(d.buckets),datasets:[{data:Object.values(d.buckets),backgroundColor:['#f87171','#fbbf24','#34d399'],borderWidth:0}]}});
+}
+</script>
+{% endif %}
+{% endblock %}

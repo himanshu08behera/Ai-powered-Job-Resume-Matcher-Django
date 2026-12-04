@@ -1,0 +1,27 @@
+<div class="pane{% if mode == 'ai' and on == 'ai' %} on{% elif mode == 'standard' and on != 'ai' %} on{% endif %}" data-group="an" data-pane="{{ mode }}">
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" action="{% url 'analyzer' %}" data-loading="{{ loading }}">{% csrf_token %}
+      <input type="hidden" name="mode" value="{{ mode }}">
+      <div class="grid g2" style="gap:0 1.2rem">
+        <div><label>Job category</label>
+          <select name="category">{% for c in categories %}<option value="{{ c }}" {% if c == sel_category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+        <div><label>Specific role</label>
+          <select name="role" data-selected="{{ sel_role }}"></select></div>
+      </div>
+      <div class="roleinfo muted" style="margin:.8rem 0 0;padding:.8rem 1rem;background:var(--card2);border-radius:11px;font-size:.88rem;border:1px solid var(--line)"></div>
+      {% if mode == 'ai' %}
+      <label>Job description <span class="muted" style="font-weight:400">(optional)</span></label>
+      <textarea name="job_description" placeholder="Paste a real job description to get a match analysis. If left empty, the selected role's skills are used."></textarea>
+      {% endif %}
+      <label>Your resume</label>
+      <div class="dropzone">
+        <input type="file" name="resume" accept=".pdf,.docx" required aria-label="Resume file">
+        <div><i class="fas fa-cloud-upload-alt"></i></div>
+        <div><b>Drag and drop your resume here</b>, or click to browse</div>
+        <div class="muted" style="font-size:.82rem">PDF or DOCX, up to 5 MB</div>
+        <div class="fname"></div>
+      </div>
+      <p style="margin:1.2rem 0 0"><button class="btn block large" type="submit">{{ button }}</button></p>
+    </form>
+  </div>
+</div>

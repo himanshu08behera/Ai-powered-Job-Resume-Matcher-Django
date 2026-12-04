@@ -1,0 +1,37 @@
+{% extends 'base_public.html' %}{% block title %}Create account - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-grid">
+  <div class="card" style="margin:0">
+    {% if form is None %}
+    <h2>You are already signed in</h2>
+    <p class="muted">You are logged in as <b>{{ user.get_username }}</b>. To create a new account, log out first.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'signup' %}">
+        <button class="btn" type="submit"><i class="fas fa-user-plus"></i> Log out and create new account</button></form>
+      <a class="btn ghost" href="{% url 'dashboard' %}">Go to dashboard</a>
+    </div>
+    {% else %}
+    <h2>Create your account</h2>
+    <form method="post">{% csrf_token %}
+      {% for f in form %}
+        <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+        {% if f.help_text %}<div class="helptext">{{ f.help_text|safe }}</div>{% endif %}
+        {{ f.errors }}
+      {% endfor %}
+      <p style="margin-top:1.2rem"><button class="btn block" type="submit">Create account</button></p>
+    </form>
+    <p style="text-align:center;margin-bottom:0" class="muted">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    {% endif %}
+  </div>
+  <div class="auth-panel">
+    <h2>Get hired <span class="grad-text">faster</span></h2>
+    <ul style="padding:0;margin:.6rem 0 0">
+      <li><i class="fas fa-check-circle"></i> Know your ATS score in seconds</li>
+      <li><i class="fas fa-check-circle"></i> See exactly which skills are missing</li>
+      <li><i class="fas fa-check-circle"></i> Build and download a clean resume</li>
+      <li><i class="fas fa-check-circle"></i> Track your progress over time</li>
+    </ul>
+  </div>
+</div></div>
+{% endblock %}

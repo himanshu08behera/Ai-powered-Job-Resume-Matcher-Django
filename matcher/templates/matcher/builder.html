@@ -1,0 +1,42 @@
+{% extends 'base.html' %}{% block title %}Resume Builder - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Resume <span class="grad-text">Builder</span></h1><p>Fill in your details, watch the live preview, then download a clean PDF or Word file.</p></div>
+
+<div class="card" style="padding:1rem 1.2rem">
+  <div class="bd-tools" style="margin:0">
+    <div style="flex:1;min-width:180px"><label for="r-title" style="margin:0 0 .25rem">Resume name</label>
+      <input type="text" id="r-title" maxlength="120" value="{{ saved.title|default:'' }}" placeholder="e.g. Python Developer Resume"></div>
+    <div style="min-width:170px"><label for="r-template" style="margin:0 0 .25rem">Template</label>
+      <select id="r-template">{% for t in templates_list %}<option value="{{ t }}">{{ t|title }}</option>{% endfor %}</select></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+      <button class="btn" type="button" id="b-save"><i class="fas fa-save"></i> Save</button>
+      <button class="btn ghost" type="button" data-dl="pdf"><i class="fas fa-file-pdf"></i> PDF</button>
+      <button class="btn ghost" type="button" data-dl="docx"><i class="fas fa-file-word"></i> DOCX</button>
+    </div>
+  </div>
+  <div style="margin-top:.8rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.88rem">
+    <span class="muted">My resumes:</span>
+    <a class="chip" href="{% url 'builder' %}">+ New</a>
+    {% for r in my_resumes %}<a class="chip {% if saved and saved.pk == r.pk %}ok{% endif %}" href="{% url 'builder_edit' r.pk %}">{{ r.title }}</a>{% endfor %}
+    <span style="margin-left:auto"><a href="{% url 'builder' %}?sample=fresher" id="load-sample">Load a sample</a>
+    {% if saved %}&middot; <form method="post" action="{% url 'builder_delete' saved.pk %}" style="display:inline" onsubmit="return confirm('Delete this saved resume?')">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}</span>
+  </div>
+</div>
+
+<div class="bd">
+  <div id="form-col"></div>
+  <div class="previewcol">
+    <div class="muted" style="font-size:.8rem;margin-bottom:.5rem"><i class="fas fa-eye"></i> Live preview (the downloaded file uses the same layout)</div>
+    <div class="paper t-modern" id="paper" aria-live="polite"></div>
+  </div>
+</div>
+
+<form id="dl-form" method="post" style="display:none">{% csrf_token %}<input type="hidden" name="data" id="dl-data"></form>
+{{ initial|json_script:"initial" }}
+<script>window.BUILDER = {id: {{ saved.pk|default:"null" }}, saveUrl: "{% url 'builder_save' %}", dlUrl: {pdf: "{% url 'builder_download' 'pdf' %}", docx: "{% url 'builder_download' 'docx' %}"}};</script>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'matcher/js/builder.js' %}"></script>
+{% endblock %}

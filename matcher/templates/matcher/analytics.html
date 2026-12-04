@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Analytics - Smart Resume AI{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+  <div><h1>Admin <span class="grad-text">Analytics</span></h1><p>Usage across all users.</p></div>
+  <a class="btn" href="{% url 'analytics_export' %}"><i class="fas fa-file-excel"></i> Export to Excel</a>
+</div>
+<div class="grid g4">
+  <div class="card stat"><b>{{ users }}</b><span>Users</span></div>
+  <div class="card stat"><b>{{ total }}</b><span>Analyses</span></div>
+  <div class="card stat"><b>{{ avg_ats }}</b><span>Average ATS score</span></div>
+  <div class="card stat"><b>{{ resumes_built }}</b><span>Resumes built</span></div>
+</div>
+<div class="grid g2">
+  <div class="card"><h3>Analyses, last 14 days</h3><div style="position:relative;height:260px"><canvas id="c-days"></canvas></div></div>
+  <div class="card"><h3>Top target roles</h3><div style="position:relative;height:260px"><canvas id="c-roles"></canvas></div></div>
+  <div class="card"><h3>ATS score distribution</h3><div style="position:relative;height:260px"><canvas id="c-dist"></canvas></div></div>
+  <div class="card"><h3>Feedback</h3><div class="stat" style="padding:1.2rem 0"><b>{{ fb_avg }} / 5</b><span>from {{ fb_n }} response{{ fb_n|pluralize }}</span></div></div>
+</div>
+<div class="card"><h3>Latest analyses</h3><div style="overflow-x:auto"><table>
+  <tr><th>Date</th><th>User</th><th>Type</th><th>Role</th><th>ATS</th></tr>
+  {% for a in recent %}<tr><td>{{ a.created_at|date:"d M, H:i" }}</td><td>{{ a.user.username }}</td><td>{{ a.get_analysis_type_display }}</td><td>{{ a.target_role }}</td><td>{{ a.ats_score }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="muted">No analyses yet.</td></tr>{% endfor %}
+</table></div></div>
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'matcher/vendor/chartjs/chart.umd.js' %}"></script>
+<script>
+if (window.Chart) {
+const raw = JSON.parse(document.getElementById('chart-data').textContent);
+const d = typeof raw === 'string' ? JSON.parse(raw) : raw;
+Chart.defaults.color = '#9aa6bf'; Chart.defaults.borderColor = '#243049'; Chart.defaults.maintainAspectRatio = false;
+new Chart(document.getElementById('c-days'), {type:'bar', data:{labels:d.days.map(x=>x.label), datasets:[{data:d.days.map(x=>x.n), backgroundColor:'#22c7ee', borderRadius:6}]}, options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks:{precision:0}}}}});
+new Chart(document.getElementById('c-roles'), {type:'bar', data:{labels:d.roles.map(x=>x.target_role), datasets:[{data:d.roles.map(x=>x.n), backgroundColor:'#8b5cf6', borderRadius:6}]}, options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true, ticks:{precision:0}}}}});
+new Chart(document.getElementById('c-dist'), {type:'doughnut', data:{labels:Object.keys(d.buckets), datasets:[{data:Object.values(d.buckets), backgroundColor:['#f87171','#fbbf24','#34d399'], borderWidth:0}]}});
+}
+</script>
+{% endblock %}
