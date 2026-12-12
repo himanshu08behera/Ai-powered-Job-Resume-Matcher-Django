@@ -38,33 +38,48 @@ Ai-powered-Job-Resume-Matcher-Django/
 ├── templates/                      # Shared base layout templates
 ├── .env.example                    # Environment variable template
 └── requirements.txt
+```
 
+---
 
-Run Locally
-1. Clone the repository and create a virtual environment
-    Bash
-    git clone https://github.com/himanshu08behera/Ai-powered-Job-Resume-Matcher-Django.git
-    cd Ai-powered-Job-Resume-Matcher-Django
-    python -m venv venv
+## Run Locally
+
+1. **Clone the repository and create a virtual environment**
+```bash
+git clone https://github.com/himanshu08behera/Ai-powered-Job-Resume-Matcher-Django.git
+cd Ai-powered-Job-Resume-Matcher-Django
+python -m venv venv
+```
+
 Activate the virtual environment:
-    Windows: venv\Scripts\activate
-    Mac / Linux: source venv/bin/activate
-2. Install dependencies
-    Bash
-    pip install -r requirements.txt
-3. Configure environment variables
-    Copy .env.example to .env:
-    Windows: copy .env.example .env
-    Mac / Linux: cp .env.example .env
-    Open .env and fill in your GOOGLE_API_KEY and a DJANGO_SECRET_KEY.
-4. Run migrations, create an admin user, and start the server
-    Bash
-    python manage.py migrate
-    python manage.py createsuperuser
-    python manage.py runserver
-Open http://127.0.0.1:8000/ in your browser (Admin panel: http://127.0.0.1:8000/admin/).
-5. Running Tests
-    Bash
-    python manage.py test
-Code
-I also updated the `[GitHub]` link on **AI-Powered Resume–Job Matcher** in your resume PDF builder directly to `https://github.com/himanshu08behera/Ai-powered-Job-Resume-Matcher-Django` so clicking **Download ATS PDF** already includes your exact repository link.
+- **Windows:** `venv\Scripts\activate`
+- **Mac / Linux:** `source venv/bin/activate`
+
+2. **Install dependencies**
+```bash
+pip install -r requirements.txt
+```
+
+3. **Configure environment variables**
+
+Copy `.env.example` to `.env`:
+- **Windows:** `copy .env.example .env`
+- **Mac / Linux:** `cp .env.example .env`
+
+Open `.env` and fill in your `GOOGLE_API_KEY` and a `DJANGO_SECRET_KEY`.
+
+4. **Run migrations, create an admin user, and start the server**
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/` in your browser (Admin panel: `http://127.0.0.1:8000/admin/`).
+
+---
+
+## Running Tests
+```bash
+python manage.py test
+```
