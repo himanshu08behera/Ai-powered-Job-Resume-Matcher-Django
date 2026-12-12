@@ -21,6 +21,21 @@ A full-stack Django web application that evaluates resumes against job descripti
 
 ---
 
+## Screenshots
+
+### Landing Page & ATS Overview
+![Landing Page](screenshots/landing.png)
+
+### User Dashboard & Resume Analyzer
+![Dashboard](screenshots/dashboard.png)
+![Resume Analyzer](screenshots/analyzer.png)
+
+### Interactive Resume Builder & Smart Job Search
+![Resume Builder](screenshots/builder.png)
+![Smart Job Search](screenshots/job-search.png)
+
+---
+
 ## Architecture Overview
 ```text
 Ai-powered-Job-Resume-Matcher-Django/
@@ -36,6 +51,7 @@ Ai-powered-Job-Resume-Matcher-Django/
 │   ├── templates/ & static/        # UI templates & stylesheets
 │   └── tests.py                    # Automated Django unit tests
 ├── templates/                      # Shared base layout templates
+├── screenshots/                    # Application screenshots
 ├── .env.example                    # Environment variable template
 └── requirements.txt
 ```
